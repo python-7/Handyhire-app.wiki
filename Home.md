@@ -1,26 +1,36 @@
-Welcome to the Handyhire-app wiki!
 # Welcome to the HandyHire Wiki!
 
-This Wiki provides comprehensive documentation for the HandyHire project, covering its architecture, development guidelines, deployment procedures, and more. HandyHire is a multi-role application connecting homeowners with skilled tradespeople for various home services, and providing administrative oversight.
+This Wiki provides comprehensive documentation for the HandyHire project. HandyHire is a **social impact-driven multi-role application** specifically designed to empower semi-skilled labor in developing countries. It connects homeowners and businesses with a readily available, local workforce, aiming to **formalize informal job markets and reduce reliance on traditional, often limited, job-seeking methods.**
 
 ---
 
 ## Table of Contents
 
+* [Mission & Vision](#mission--vision)
 * [Getting Started](#getting-started)
 * [Project Architecture](#project-architecture)
-* [Core Features](#core-features)
+* [Core Features & Impact](#core-features--impact)
+* [User Roles & Their Benefits](#user-roles--their-benefits)
 * [Development Guidelines](#development-guidelines)
 * [Testing](#testing)
-* [Deployment](#deployment)
+* [Deployment Considerations](#deployment-considerations)
+* [Localizing for Impact](#localizing-for-impact)
 * [Troubleshooting](#troubleshooting)
 * [Future Enhancements](#future-enhancements)
 
 ---
 
+## Mission & Vision
+
+**Mission:** To empower semi-skilled laborers in developing countries by providing an accessible, transparent, and efficient digital platform for job discovery, skill showcasing, and reputation building.
+
+**Vision:** To foster economic growth and reduce unemployment in underserved communities by formalizing informal labor markets and creating direct pathways to dignified work opportunities.
+
+---
+
 ## Getting Started
 
-If you're new to the project, start by following the **installation instructions in the README**. This will help you get the development environment set up quickly.
+If you're new to the project, start by following the **installation instructions in the README**. This will help you get the development environment set up.
 
 ---
 
@@ -28,58 +38,66 @@ If you're new to the project, start by following the **installation instructions
 
 ### High-Level Overview
 
-HandyHire is a Django-based web application with a clear separation of concerns, managing user roles, job postings, quotes, and administrative functions. It leverages Django's ORM for database interactions and serves dynamic content via its template engine, styled with Tailwind CSS.
+HandyHire is a robust Django-based web application built with a focus on accessibility, efficiency, and scalability, even in environments with limited internet access or older devices. Its design prioritizes clear user flows for different roles and a lightweight frontend (Tailwind CSS) to ensure quick loading times.
 
 ### Key Django Apps
 
-The application is structured into several core Django apps:
+The application is structured into several core Django apps, each serving a critical function in facilitating the platform's social and economic goals:
 
-* **`users`**: Manages the custom user model (`CustomUser`) which includes the `role` field (homeowner, tradesperson, admin), along with authentication and profile management.
-* **`jobs`**: Handles all aspects of job postings by homeowners, including job details, attached media, and their lifecycle (posting, status updates).
-* **`quotes`**: Manages quotes submitted by tradespeople in response to job postings, including their status (pending, accepted, declined).
-* **`reviews`**: Manages ratings and comments submitted by homeowners for completed jobs, and displaying received reviews for tradespeople.
-* **`profiles`**: Dedicated to tradesperson profiles, allowing them to manage their bio, skills, and portfolio of past work.
-* **`admin_dashboard`**: Provides the backend interface and logic for administrative oversight of users, jobs, and platform settings.
-* **`core`**: Contains foundational elements like base templates, static files setup, and potentially shared utilities.
+* **`users`**: Manages the custom user model (`CustomUser`) including the `role` field (homeowner/client, tradesperson/laborer, admin). Focuses on simplified registration and profile management.
+* **`jobs`**: Handles all aspects of service requests by homeowners/clients, including detailed job descriptions, categories relevant to local semi-skilled trades, and clear status updates.
+* **`quotes`**: Manages bids submitted by tradespeople in response to job postings, facilitating clear communication and negotiation.
+* **`reviews`**: Enables homeowners/clients to provide verifiable ratings and comments on completed jobs, building a crucial reputation system for tradespeople.
+* **`profiles`**: Dedicated to **tradesperson profiles**, allowing them to showcase their skills, experience, and **a portfolio of completed work (even photos taken with basic phones)**.
+* **`admin_dashboard`**: Provides administrative oversight, crucial for ensuring fair practices, verifying new users (especially tradespeople), and resolving disputes.
+* **`core`**: Contains foundational elements like base templates and shared utilities, with an emphasis on **optimizing for low-bandwidth environments**.
 
 ### Database Schema Highlights
 
-The application's data model revolves around several interconnected entities:
+The data model is designed to support direct connections and transparent transactions:
 
-* **`CustomUser`**: The central user entity, linked to specific roles.
-* **`Job`**: Represents a homeowner's service request, linked to the `CustomUser` (homeowner).
-* **`JobMedia`**: Stores images/videos related to a `Job`.
-* **`Quote`**: Represents a tradesperson's offer on a `Job`, linking `Job` and `CustomUser` (tradesperson).
-* **`RatingAndComment`**: Captures feedback on `Job` completion, linking `Job`, reviewer (`CustomUser`), and reviewee (`CustomUser`).
-* **`TradespersonProfile`**: Extends `CustomUser` for tradesperson-specific attributes.
-* **`PastWork`**: A portfolio item for a `TradespersonProfile`.
+* **`CustomUser`**: The central user entity, with role-based permissions tailored for various interactions.
+* **`Job`**: Detailed service request, often including location data to facilitate local matching.
+* **`JobMedia`**: Stores visual proof of job requirements, supporting users who prefer visual communication over extensive text.
+* **`Quote`**: Formalized offer from a tradesperson, encouraging competitive and transparent bidding.
+* **`RatingAndComment`**: Builds social proof and trust, vital for tradespeople without formal certifications.
+* **`TradespersonProfile`**: A digital CV and portfolio for semi-skilled workers, showcasing their practical experience.
+* **`PastWork`**: Captures details and images of completed projects for the tradesperson's portfolio.
 
 ---
 
-## Core Features
+## Core Features & Impact
 
-HandyHire provides a tailored experience for each user role:
+HandyHire delivers targeted features to create real-world impact for semi-skilled laborers:
 
-* **Homeowner Features:**
-    * **Job Posting:** Easily post new service requests with detailed descriptions, categories, budget, timeline, and media uploads.
-    * **Job Management:** Track the status of posted jobs, view received quotes, and accept/decline offers.
-    * **Payments (Simulated):** Manage job payment stages (e.g., initial, final, fully paid).
-    * **Ratings & Reviews:** Rate and comment on completed jobs to provide feedback on tradespeople.
-    * **Communication:** Placeholder for direct chat with tradespeople.
+* **For Tradespeople (Laborers):**
+    * **Access to a Wider Market:** No longer limited to word-of-mouth or fixed locations; find jobs across their service area.
+    * **Professional Identity:** Create a digital profile and verifiable work history, enhancing their professional standing.
+    * **Fairer Compensation:** Transparent bidding encourages competitive pricing, potentially leading to better wages than informal arrangements.
+    * **Skill Recognition:** Portfolio feature allows demonstration of practical skills, overcoming challenges of formal qualifications.
+    * **Reduced Waiting Time:** Actively seek jobs rather than waiting to be found, improving income consistency.
 
-* **Tradesperson Features:**
-    * **Job Lead Discovery:** Browse and apply for available job leads matching their skills.
-    * **Quote Management:** View and manage all submitted quotes (bids).
-    * **Active Job Tracking:** Oversee ongoing projects.
-    * **Earnings Overview:** Track completed jobs and earnings.
-    * **Profile & Portfolio:** Create and maintain a professional profile and showcase past work with images.
-    * **Ratings & Comments Received:** View feedback from homeowners.
+* **For Homeowners/Clients:**
+    * **Reliable Workforce:** Access a wider pool of semi-skilled labor with verifiable reviews.
+    * **Convenience:** Easily post jobs and receive bids without extensive searching.
+    * **Transparency:** Clear quotes and feedback mechanisms provide peace of mind.
+    * **Support Local Economy:** Directly contribute to local employment and skill development.
 
-* **Admin Features:**
-    * **Platform Dashboard:** Get an overview of platform activity, including user and job statistics.
-    * **User Management:** Manage all user accounts (homeowners, tradespeople, admins).
-    * **Job Oversight:** Monitor all job postings and their progress, and intervene if necessary.
-    * **Verification Center:** Simulate verification of tradesperson credentials.
+* **For Administrators:**
+    * **Platform Integrity:** Tools for user verification and dispute resolution build trust.
+    * **Data for Development:** Insights into local job demand and labor supply can inform community development initiatives.
+    * **Scalability:** A robust backend ready for expansion to more communities or service categories.
+
+---
+
+## User Roles & Their Benefits
+
+* **Homeowner/Client:** Individuals or small businesses needing various services (e.g., plumbing, carpentry, cleaning, basic construction).
+    * *Benefit:* Easy access to reliable, local, and often more affordable semi-skilled labor.
+* **Tradesperson/Laborer:** Semi-skilled individuals in various trades, often working informally, seeking consistent work.
+    * *Benefit:* A direct channel to find new jobs, build a reputation, and formalize their income streams.
+* **Admin:** Oversees platform operations, user verification, content moderation, and potentially community outreach for onboarding.
+    * *Benefit:* Ensures the platform's credibility and supports its social mission.
 
 ---
 
@@ -87,27 +105,20 @@ HandyHire provides a tailored experience for each user role:
 
 ### Coding Standards
 
-* **Python:** Adhere to **PEP 8** for code style. We recommend using **Black** for automated code formatting.
-* **Django:** Follow Django's best practices for app structure, model definitions, and view logic.
-* **JavaScript:** [If you add custom JS, mention a linter like ESLint].
-* **HTML/CSS:** Prioritize **Tailwind CSS** utility classes. For custom components or non-Tailwind elements, define styles in `static/css/main.css`.
+* **Python (PEP 8 & Black):** Strict adherence to PEP 8 for readability and consistency. Use Black for automated formatting.
+* **Django Best Practices:** Follow Django's conventions for app design, ORM usage, and security.
+* **Frontend (Tailwind CSS):** Prioritize utility-first CSS for efficiency and to minimize custom CSS, which is faster to load.
+* **Mobile-First Design:** Ensure all new features are designed with mobile users (who may have limited data plans or older devices) in mind first.
 
 ### Branching Strategy
 
-We follow a **GitHub Flow**-like branching strategy:
-
-* **`main`**: This branch holds the stable, production-ready code. All new features and bug fixes are merged into `main` via Pull Requests.
-* **Feature Branches**: For any new feature or significant bug fix, create a new branch off `main` (e.g., `feature/add-job-media-upload` or `bugfix/fix-quote-status`).
-* **Pull Requests (PRs)**: All changes must go through a PR process. Ensure your PR description is clear, referencing any related issues.
+We use a **GitHub Flow**-like strategy with `main` as the stable branch. Feature branches (`feature/descriptive-name`) for new work, merged via Pull Requests after review.
 
 ### Commit Messages
 
-Please write clear and concise **commit messages** that explain *what* the commit does and *why*. A good practice is to start with a type (e.g., `feat:`, `fix:`, `docs:`, `chore:`) followed by a brief description.
-
-Example: `feat: implement homeowner job posting form`
+Use clear, descriptive commit messages. Aim for the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) style to clearly convey the purpose of each change.
 
 ### Running Tests Locally
 
-To ensure code quality and prevent regressions, run the test suite frequently.
 ```bash
 python manage.py test
